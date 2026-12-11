@@ -1,0 +1,25 @@
+/* research version: information, consent and question screens, in the app's own look */
+#research{z-index:8;background:var(--navy);overflow-y:auto;padding:clamp(20px,6%,40px);display:block}
+#research .rpage{max-width:520px;margin:0 auto}
+#research h2{font-weight:900;font-size:clamp(26px,4.4vh,34px);line-height:1.1;margin:0 0 14px;outline:none}
+#research p,#research li{font-size:16px;line-height:1.5;margin:0 0 12px}
+#research ul{padding-left:20px;margin:0 0 12px}
+#research .small{font-size:13px;opacity:.85}
+#research .warn{background:var(--gold);color:var(--navy);font-weight:800;padding:10px 12px}
+.rq{border:0;margin:0 0 16px;padding:0}
+.rq legend{font-weight:800;margin-bottom:8px;padding:0}
+.rq .opt{display:flex;gap:10px;align-items:flex-start;margin:0 0 8px}
+.rq .opt input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--gold)}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.scale input{position:absolute;opacity:0;pointer-events:none}
+.scale label{display:grid;place-items:center;min-height:46px;background:var(--deep);box-shadow:inset 0 0 0 2px rgba(255,255,255,.25);font-weight:800;cursor:pointer}
+.scale input:checked+label{background:var(--gold);color:var(--navy);box-shadow:none}
+.scale input:focus-visible+label{outline:3px solid var(--gold);outline-offset:2px}
+.rq .ends{display:flex;justify-content:space-between;font-size:13px;opacity:.85;margin-top:4px}
+.fld{display:block;font-weight:800;margin:0 0 12px}
+.fld input{display:block;width:100%;margin-top:6px;font:600 18px Inter,sans-serif;padding:10px 12px;border:0;background:#fff;color:#1a1a1a}
+.fld input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.err{color:var(--gold);font-weight:800;min-height:1em}
+.racts{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 24px}
+.rpost{background:var(--deep);padding:14px;margin:0 0 16px;box-shadow:inset 0 0 0 2px var(--gold)}
+.rpost .thanks{font-weight:800;margin:0}

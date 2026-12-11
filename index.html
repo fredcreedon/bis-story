@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:title" content="BIS at MTU: choose your story">
+<meta property="og:description" content="Follow one student from her first day to graduation, and pick the path: Tech or Business.">
+<meta property="og:image" content="start_bg.jpg">
+<title>BIS at MTU: choose your story</title>
+<meta name="claude:search" content="An interactive choose-your-story video about the Business Information Systems degree at MTU Cork. Viewers watch a student arrive on campus, pick the Tech or Business path at a crossroads, and follow that path through four years, placement and graduation. It ends with course details, recent CAO points and a link to find out more. Like an interactive game trailer or branching video.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: upbeat game-trailer energy, Made at MTU branding.
+   IDEA: an arcade cabinet screen: press start, pick your path, level up.
+   PICTURE: the student's animated journey fills the screen; choices sit on top of it.
+   COLOUR and TYPE: MTU navy ground, red and light-blue slivers, gold for highlights; Inter like the videos.
+   LAYOUT: one 9:16 stage centred on any screen, overlays for start, choice, sweep and end. */
+:root{--navy:#003E7D;--deep:#002a57;--red:#D90726;--blue:#00A2E1;--gold:#FFBE3C;--ink:#fff;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#001a36;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.stage{position:relative;height:100dvh;width:min(100vw,calc(100dvh*9/16));margin:0 auto;background:var(--navy);overflow:hidden}
+video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--navy)}
+video.wait{opacity:0}
+video::-webkit-media-controls,video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
+.ov{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .35s}
+.ov.on{opacity:1;pointer-events:auto}
+.card{background:var(--navy);padding:clamp(20px,6%,44px)}
+.slash{position:absolute;bottom:-10%;width:9%;height:130%;transform:skewX(-15deg);transform-origin:bottom}
+.logo{width:42%;max-width:220px}
+.kick{font-weight:700;color:var(--gold);font-size:clamp(13px,3.3vh,17px);margin:0 0 6px}
+h1{font-weight:900;font-size:clamp(34px,7.4vh,58px);line-height:1.02;margin:0 0 14px;text-wrap:balance}
+.lede{font-weight:500;font-size:clamp(15px,2.4vh,18px);max-width:28ch;margin:0 0 22px}
+.rule{width:64px;height:6px;background:var(--red);margin:0 0 18px}
+button,.btn{font:800 17px Inter,sans-serif;border:0;cursor:pointer;min-height:48px;padding:12px 22px;color:var(--navy);background:#fff;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:10px}
+button:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+</style>
+<div class="stage" id="stage">
+  <video id="v" playsinline preload="auto" src="opening.mp4"></video>
+  
+
+<style>
+#start{padding:0;background:var(--navy)}
+#start .bg{position:absolute;left:0;right:0;top:0;height:62%;background:url(start_bg.jpg) 0% 50%/auto 100% no-repeat;animation:pan 46s ease-in-out infinite alternate}
+@keyframes pan{from{background-position:0% 50%}to{background-position:100% 50%}}
+@media (prefers-reduced-motion:reduce){#start .bg{background-position:34% 50%}}
+#start .shade{position:absolute;left:0;right:0;top:0;height:62.5%;background:linear-gradient(to bottom,rgba(0,62,125,0) 70%,var(--navy) 100%)}
+#start .bar{position:relative;background:var(--navy);padding:14px clamp(20px,6%,44px) 12px;box-shadow:0 4px 0 var(--red),0 8px 0 var(--blue)}
+#start .copy{position:relative;margin-top:auto;padding:0 clamp(20px,6%,44px) 7%}
+#start h1{font-size:clamp(32px,6.2vh,52px)}
+#start .lede{margin-bottom:16px}
+#start h1,#start .lede{text-shadow:0 2px 12px rgba(0,20,45,.6)}
+#end .credits{position:absolute;inset:0;z-index:1;overflow:hidden;background:rgba(0,30,64,.38);-webkit-mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent)}
+#end .roll{position:absolute;left:0;right:0;top:100%;padding:0 12%;text-align:center;animation:roll 44s linear infinite}
+@keyframes roll{to{transform:translateY(calc(-100% - 50dvh))}}
+#end .roll h2{font-weight:900;font-size:clamp(20px,3.2vh,26px);margin:0 0 26px;text-shadow:0 2px 10px rgba(0,20,45,.8)}
+#end .roll dt{font-weight:800;color:var(--gold);font-size:clamp(14px,2.2vh,17px);text-shadow:0 2px 8px rgba(0,20,45,.9)}
+#end .roll dd{margin:4px 0 26px;font-weight:600;font-size:clamp(15px,2.3vh,18px);line-height:1.4;text-shadow:0 2px 8px rgba(0,20,45,.9)}
+#end .roll small{display:block;font-weight:500;font-size:12px;margin-top:4px}
+@media (prefers-reduced-motion:reduce){#end .credits{overflow-y:auto;-webkit-mask-image:none;mask-image:none}#end .roll{position:static;padding-top:20px}}
+#go{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.05);filter:brightness(1.1)}}
+</style>
+  <section class="ov on" id="start" aria-label="Start">
+    <div class="bg" role="img" aria-label="Illustration of the student standing on the MTU campus plaza"></div>
+    <div class="shade"></div>
+    <div class="bar"><img class="logo" id="logo1" alt="Munster Technological University" style="width:38%"></div>
+    <div class="copy">
+      <p class="kick">Business Information Systems at MTU</p>
+      <h1>Choose your story.</h1>
+      <p class="lede">Follow one student from her first day to graduation. At the crossroads, you pick the path.</p>
+      <div class="rule"></div>
+      <button id="go"><span aria-hidden="true">&#9654;</span> Press start</button>
+      <p style="font-size:13px;margin:14px 0 0">Turn your sound on. About 90 seconds.</p>
+    </div>
+  </section>
+
+<style>
+#choose{background:rgba(0,20,45,.55);justify-content:flex-end;padding:0 6% 22%}
+#choose h2{font-weight:900;font-size:clamp(28px,5.4vh,42px);text-align:center;margin:0 0 6px}
+#choose .rule{margin:0 auto 22px}
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.path{flex-direction:column;min-height:96px;font-size:clamp(20px,3.6vh,26px);font-weight:900;background:rgba(0,42,87,.92);color:#fff;border:0;clip-path:polygon(16px 0,100% 0,calc(100% - 16px) 100%,0 100%)}
+.path small{font-weight:600;font-size:13px;opacity:.95}
+.path.tech{box-shadow:inset 0 0 0 4px var(--blue)}
+.path.biz{box-shadow:inset 0 0 0 4px var(--gold)}
+.path.tech small{color:var(--blue)}.path.biz small{color:var(--gold)}
+.path:hover{filter:brightness(1.15)}
+#choose p{text-align:center;font-size:14px;margin:14px 0 0}
+</style>
+  <section class="ov" id="choose" aria-label="Choose your path">
+    <h2>Choose your path</h2>
+    <div class="rule"></div>
+    <div class="paths">
+      <button class="path tech" data-p="tech">TECH<small>Systems, data, cloud</small></button>
+      <button class="path biz" data-p="business">BUSINESS<small>Finance, strategy, people</small></button>
+    </div>
+    <p>Same degree. You shape it your way.</p>
+  </section>
+
+<style>
+#sweep{z-index:4;overflow:hidden}
+#sweep .ld{position:absolute;left:0;right:0;top:50%;margin:0;text-align:center;font-weight:800;font-size:18px;letter-spacing:.04em;color:#fff;opacity:0;transition:opacity .3s}
+#sweep.slow.in .ld{opacity:.9}
+#sweep .ld span{animation:dot 1.2s infinite}
+#sweep .ld span:nth-child(2){animation-delay:.2s}#sweep .ld span:nth-child(3){animation-delay:.4s}
+@keyframes dot{0%,100%{opacity:.2}50%{opacity:1}}
+#sweep i{position:absolute;top:-5%;bottom:-5%;width:170%;left:-185%;transform:skewX(-15deg)}
+#sweep.in i{animation:cover .55s cubic-bezier(.6,0,.3,1) forwards}
+#sweep.out i{left:-5%;animation:reveal .55s cubic-bezier(.6,0,.3,1) forwards}
+#sweep i:nth-child(1){background:var(--blue);margin-left:76px}
+#sweep i:nth-child(2){background:var(--red);margin-left:38px}
+#sweep i:nth-child(3){background:var(--navy)}
+@keyframes cover{to{left:-5%}}
+@keyframes reveal{to{left:120%}}
+</style>
+  <div class="ov" id="sweep" aria-hidden="true"><i></i><i></i><i></i><p class="ld">Loading your story<span>.</span><span>.</span><span>.</span></p></div>
+
+<style>
+#end{overflow-y:auto}
+#end .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:auto}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+.fact{background:var(--deep);padding:12px 14px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.18)}
+.fact b{display:block;font-size:12px;color:var(--gold);letter-spacing:.02em}
+.fact span{font-weight:900;font-size:clamp(22px,4vh,30px)}
+.pts{background:var(--deep);padding:12px 14px 10px;margin:0 0 16px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.18)}
+.pts header{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.pts header b{font-size:12px;color:var(--gold)}
+.pts header span{font-weight:900;font-size:clamp(22px,4vh,30px)}
+.bars{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0 6px}
+.bar{text-align:center;padding:6px 0;background:rgba(255,255,255,.08);font-size:12px}
+.bar b{display:block;font-size:18px;font-weight:800}
+.bar.now{background:var(--gold);color:var(--navy)}
+.pts p{font-size:13px;margin:4px 0 0}
+.acts{display:grid;gap:10px}
+.acts .btn{background:var(--gold);color:var(--navy)}
+.acts button{background:#fff}
+.acts button.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6);clip-path:none}
+</style>
+<style>
+#end{padding:0;overflow-y:auto;background:var(--navy)}
+#end .topbar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;background:var(--navy);padding:14px clamp(20px,6%,44px) 12px;box-shadow:0 4px 0 var(--red),0 8px 0 var(--blue)}
+#end .band{position:relative;flex:none;height:50vh;margin-top:8px;background:url(end_bg.jpg) 0% 50%/auto 100% no-repeat;animation:pan2 40s ease-in-out infinite alternate}
+@keyframes pan2{from{background-position:0% 50%}to{background-position:100% 50%}}
+@media (prefers-reduced-motion:reduce){#end .band{background-position:48% 50%}}
+#end .band::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(to bottom,rgba(0,62,125,0) 80%,var(--navy))}
+#end .body{padding:4px clamp(20px,6%,44px) 24px}
+#end h1{font-size:clamp(26px,4vh,36px);margin-bottom:8px}
+#end .rule{margin-bottom:14px}
+.linkcard{display:block;margin:18px 0 8px;background:#fff;color:#1a1a1a;text-decoration:none;border-radius:14px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.linkcard:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.linkcard .thumb{display:block;aspect-ratio:1.91/1;background:url(start_bg.jpg) 32% 45%/cover;border-bottom:4px solid var(--gold)}
+.linkcard .lc{display:block;padding:12px 14px 14px}
+.linkcard .site{display:block;font-size:12px;font-weight:700;color:#5b6573;text-transform:uppercase;letter-spacing:.04em}
+.linkcard b{display:block;font-size:17px;line-height:1.25;margin:2px 0 4px;color:var(--navy)}
+.linkcard .desc{display:block;font-size:14px;color:#3b4350}
+.linkcard .go{display:inline-block;margin-top:8px;font-weight:800;font-size:14px;color:var(--navy);background:var(--gold);padding:6px 12px;border-radius:6px}
+.core{margin:0 0 16px;padding:14px 14px 6px;background:var(--deep);box-shadow:inset 0 0 0 2px rgba(255,255,255,.18);border-left:4px solid var(--gold)}
+.core h2{margin:0 0 6px;font-size:18px;font-weight:900;line-height:1.2}
+.core .lead{margin:0 0 10px;font-size:14px;line-height:1.45;opacity:.92}
+.core ul{list-style:none;margin:0;padding:0}
+.core li{padding:8px 0;border-top:1px solid rgba(255,255,255,.14)}
+.core li b{display:block;color:var(--gold);font-size:15px}
+.core li span{display:block;font-size:14px;line-height:1.35;opacity:.9}
+.privacy{font-size:12px;opacity:.75;text-align:center;margin:14px 0 4px}
+.social{margin:18px 0 0;text-align:center}
+.social p{font-weight:800;font-size:14px;margin:0 0 10px}
+.social nav{display:flex;justify-content:center;gap:14px}
+.social a{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--navy)}
+.social a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.social a.yt{color:#FF0000}.social a.ig{color:#E4405F}.social a.tt{color:#000}
+</style>
+  <section class="ov" id="end" aria-label="Find out more">
+    <div class="topbar"><img class="logo" id="logo2" alt="Munster Technological University" style="width:34%"><span id="pathtag" style="font-weight:800;font-size:13px"></span></div>
+    <div class="band">
+    <div class="credits" aria-label="How BIS is taught">
+      <div class="roll">
+        <h2>How BIS is taught</h2>
+        <dl>
+          <dt>No experience needed</dt><dd>No programming or accounting knowledge required. Everything is taught from the basics in Year 1.</dd>
+          <dt>Skills that build</dt><dd>Your skills build year by year, from foundations to cloud, data and strategy.</dd>
+          <dt>Small labs, real support</dt><dd>Labs of around 20 mean you get to know your lecturers, with lots of support.</dd>
+          <dt>Placement ready</dt><dd>Work placement prep starts in Year 2, with support from experienced work placement managers.</dd>
+          <dt>See the world</dt><dd>Study or work abroad in Year 3, Semester 2, instead of a local placement.</dd>
+          <dt>Free grinds</dt><dd>Free grinds in programming, accounting and maths through the Academic Learning Centre.</dd>
+          <dt>Where it leads</dt><dd>84% of the BIS class of 2023 are in employment, and 7% in further study.<small>Source: HEA 2023 Graduate Outcomes Study</small></dd>
+        </dl>
+        <h2 style="margin-top:6px">Your story starts at MTU</h2>
+      </div>
+    </div>
+    </div>
+    <div class="body">
+      <p class="kick">Your build. Your career.</p>
+      <h1>Business Information Systems</h1>
+      <div class="rule"></div>
+      <div class="facts">
+        <div class="fact"><b>CAO CODE</b><span id="code">MT944</span></div>
+        <div class="fact"><b>HONOURS DEGREE</b><span>Level 8</span></div>
+      </div>
+      <div class="pts" id="pts" hidden>
+        <header><b id="ptsLabel">CAO POINTS</b><span id="ptsNow"></span></header>
+        <div class="bars" id="bars"></div>
+        <p id="ptsNote"></p>
+      </div>
+      <section class="core" aria-labelledby="coreH">
+        <h2 id="coreH">Every BIS student builds the same core</h2>
+        <p class="lead">Tech or Business is the way you lean, not what you skip. Most of your modules are shared, so every student learns:</p>
+        <ul>
+          <li><b>Coding basics</b><span>Building for the web and putting systems in place</span></li>
+          <li><b>Data skills</b><span>Statistics, analytics and data visualisation</span></li>
+          <li><b>Teamwork and projects</b><span>Project management and working as part of a team</span></li>
+          <li><b>Communication</b><span>Presenting your ideas and solutions clearly</span></li>
+          <li><b>AI, security and ethics</b><span>AI in business and society, privacy, working responsibly</span></li>
+          <li><b>Business know-how</b><span>Accounting, finance, marketing, management and strategy</span></li>
+        </ul>
+      </section>
+      <div class="acts">
+        <button id="other"></button>
+        <button class="ghost" id="again">Watch again from the start</button>
+      </div>
+      <div class="social">
+        <p>Follow BIS at MTU</p>
+        <nav aria-label="BIS at MTU on social media">
+          <a class="yt" href="https://www.youtube.com/@BISMTU" target="_blank" rel="noopener" aria-label="BIS at MTU on YouTube" title="YouTube"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+          <a class="ig" href="https://www.instagram.com/bis_mtu/" target="_blank" rel="noopener" aria-label="BIS at MTU on Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a>
+          <a class="tt" href="https://www.tiktok.com/@bis.mtu" target="_blank" rel="noopener" aria-label="BIS at MTU on TikTok" title="TikTok"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+        </nav>
+      </div>
+      <a class="linkcard" href="https://www.mtu.ie/courses/mt944/" target="_blank" rel="noopener">
+        <span class="thumb" aria-hidden="true"></span>
+        <span class="lc"><span class="site">mtu.ie</span><b>BBus (Hons) in Business Information Systems</b><span class="desc">MT944 course page: modules, entry requirements and how to apply</span><span class="go">Find out more <span aria-hidden="true">&#8599;</span></span></span>
+      </a>
+      <p class="privacy">This page counts anonymous views and clicks to help us improve it. No cookies, no names.</p>
+    </div>
+  </section>
+<style>
+.rail{position:absolute;top:calc(11.5% + 8px);right:10px;z-index:5;display:none;flex-direction:column;gap:10px}
+.rail.on{display:flex}
+.rail>*{width:46px;height:46px;min-height:46px;padding:0;border-radius:50%;clip-path:none;display:grid;place-items:center;background:rgba(0,30,64,.82);color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35);text-decoration:none;font:900 12px Inter,sans-serif}
+.rail>*:hover{background:var(--navy)}
+.rail .yt{color:#fff}
+.rail.endmode{display:none}
+</style>
+  <nav class="rail" id="rail" aria-label="Video controls">
+    <button id="home" aria-label="Back to the start" title="Back to the start"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg></button>
+    <button id="mute" aria-label="Mute" title="Mute" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4z"/><path id="wave" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/><path id="cross" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="m16 9.5 5 5m0-5-5 5" style="display:none"/></svg></button>
+    <a href="https://www.mtu.ie/courses/mt944/" target="_blank" rel="noopener" aria-label="BIS on the MTU website" title="BIS on mtu.ie">MTU</a>
+    <a class="yt" href="https://www.youtube.com/watch?v=leC_-vYV11M&amp;list=PL01pULE8WJ_yBoIRza0dS0sRbMwTVwrsF" target="_blank" rel="noopener" aria-label="BIS video playlist on YouTube" title="BIS video playlist"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+  </nav>
+</div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const v = $('v'), ov = n => { for (const s of ['start','choose','sweep','end']) $(s).classList.toggle('on', s === n || (n === 'sweep-keep' && s === 'sweep')); };
+let stage = 'start', path = null;
+let ac = null, loopBuf = null, loopSrc = null, loopGain = null, hitBuf = null;
+function startLoop() {
+  if (!ac || !loopBuf || v.muted || loopSrc) return;
+  try {
+    loopSrc = ac.createBufferSource(); loopSrc.buffer = loopBuf; loopSrc.loop = true;
+    loopGain = ac.createGain(); loopGain.gain.value = 1;
+    loopSrc.connect(loopGain).connect(ac.destination);
+    loopSrc.start(0, 5.5 % loopBuf.duration);
+  } catch (e) { loopSrc = null; }
+}
+function stopLoop() {
+  if (!loopSrc) return;
+  const s = loopSrc, g = loopGain, t = ac.currentTime; loopSrc = null;
+  try { g.gain.setValueAtTime(g.gain.value, t); g.gain.setTargetAtTime(0, t, 0.45); s.stop(t + 2.4); } catch (e) {}
+}
+function playHit() {
+  if (!ac || !hitBuf || v.muted) return;
+  try { const h = ac.createBufferSource(); h.buffer = hitBuf; const g = ac.createGain(); g.gain.value = 0.8; h.connect(g).connect(ac.destination); h.start(); } catch (e) {}
+}
+
+fetch('mtu_logo.png').then(r => r.blob()).then(b => { const u = URL.createObjectURL(b); $('logo1').src = u; $('logo2').src = u; }).catch(() => {});
+
+fetch('cao.json').then(r => r.json()).then(d => {
+  const h = (d.history || []).filter(x => Number.isFinite(+x.points)).sort((a, b) => a.year - b.year).slice(-4);
+  if (!h.length) return;
+  const last = h[h.length - 1];
+  $('code').textContent = String(d.code || 'MT944');
+  $('ptsLabel').textContent = `CAO POINTS ${String(d.round || '').toUpperCase()} ${last.year}`.trim();
+  $('ptsNow').textContent = String(last.points);
+  $('bars').innerHTML = h.map((x, i) => `<div class="bar${i === h.length - 1 ? ' now' : ''}"><b>${+x.points}</b>${+x.year}</div>`).join('');
+  $('ptsNote').textContent = String(d.note || '');
+  $('pts').hidden = false;
+}).catch(() => {});
+
+const HOLD = 1000;  // the card stays up at least this long after it has covered the screen
+let sweepId = 0;
+function sweepTo(src, from) {
+  if (loopSrc) playHit();
+  stopLoop();
+  const id = ++sweepId, s = $('sweep');
+  $('rail').classList.remove('endmode');
+  s.className = 'ov on in';
+  v.classList.add('wait');
+  if (!v.currentSrc || !v.currentSrc.split('?')[0].endsWith(src)) { v.src = src; v.load(); } else { v.currentTime = 0; }
+  v.play().catch(() => { v.muted = true; v.play().catch(() => {}); syncMute(); });
+  let covered = false, held = false, ready = false;
+  const reveal = () => {
+    if (id !== sweepId || !covered || !held || !ready) return;
+    v.classList.remove('wait');
+    if (v.paused) v.play().catch(() => { v.muted = true; v.play().catch(() => {}); syncMute(); });
+    s.className = 'ov on out'; setTimeout(() => { if (id === sweepId) s.className = 'ov'; }, 600);
+  };
+  // ready = a real frame of the new video has been drawn, not just the 'playing' event
+  // if the video is ready before the card has had its full second, wait on the first frame so nothing is missed
+  const painted = () => { if (id !== sweepId) return; if (!held) v.pause(); ready = true; reveal(); };
+  const onPlaying = () => {
+    v.removeEventListener('playing', onPlaying);
+    if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(() => requestAnimationFrame(painted));
+    else { const tick = () => (v.currentTime > 0.08 ? painted() : requestAnimationFrame(tick)); tick(); }
+  };
+  v.addEventListener('playing', onPlaying);
+  setTimeout(() => { if (id === sweepId && !ready) s.classList.add('slow'); }, 560 + HOLD + 400);
+  setTimeout(() => { if (id === sweepId) { ready = true; reveal(); } }, 9000);
+  setTimeout(() => {
+    covered = true; $('choose').classList.remove('on'); $('end').classList.remove('on'); $('start').classList.remove('on');
+    setTimeout(() => { held = true; reveal(); }, HOLD);
+  }, 560);
+}
+
+function playPath(p) {
+  path = p; stage = 'path';
+  $('pathtag').textContent = p === 'tech' ? 'TECH PATH' : 'BUSINESS PATH';
+  $('pathtag').style.color = p === 'tech' ? 'var(--blue)' : 'var(--gold)';
+  $('other').textContent = p === 'tech' ? 'Try the Business path' : 'Try the Tech path';
+  sweepTo(p + '.mp4');
+}
+
+$('go').addEventListener('click', () => {
+  $('rail').classList.add('on'); $('rail').classList.remove('endmode');
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC && !ac) {
+      ac = new AC(); ac.resume().catch(() => {});
+      fetch('choice_loop.wav').then(r => r.arrayBuffer()).then(b => ac.decodeAudioData(b)).then(buf => { loopBuf = buf; }).catch(() => {});
+      fetch('choice_hit.wav').then(r => r.arrayBuffer()).then(b => ac.decodeAudioData(b)).then(buf => { hitBuf = buf; }).catch(() => {});
+    }
+  } catch (e) { ac = null; }
+  stage = 'opening'; v.muted = false;
+  sweepTo('opening.mp4');
+});
+for (const b of document.querySelectorAll('.path')) b.addEventListener('click', () => playPath(b.dataset.p));
+$('other').addEventListener('click', () => playPath(path === 'tech' ? 'business' : 'tech'));
+$('again').addEventListener('click', () => { stage = 'opening'; path = null; sweepTo('opening.mp4'); });
+
+v.addEventListener('ended', () => {
+  if (stage === 'opening') { stage = 'choose'; ov('choose'); startLoop(); $('choose').querySelector('.path').focus({ preventScroll: true }); }
+  else if (stage === 'path') { stage = 'end'; ov('end'); $('rail').classList.add('endmode'); $('end').scrollTop = 0; const r = document.querySelector('#end .roll'); if (r) { r.style.animation = 'none'; void r.offsetHeight; r.style.animation = ''; } }
+});
+
+function syncMute() { const m = v.muted, b = $('mute'); b.setAttribute('aria-label', m ? 'Unmute' : 'Mute'); b.title = m ? 'Unmute' : 'Mute'; b.setAttribute('aria-pressed', String(m)); $('wave').style.display = m ? 'none' : ''; $('cross').style.display = m ? '' : 'none'; if (loopGain) { try { loopGain.gain.value = m ? 0 : 1; } catch (e) {} } }
+$('mute').addEventListener('click', () => { v.muted = !v.muted; syncMute(); if (!v.muted && stage === 'choose') startLoop(); });
+$('home').addEventListener('click', () => {
+  sweepId++; stopLoop(); v.pause(); v.classList.remove('wait'); path = null; stage = 'start';
+  $('sweep').className = 'ov'; ov('start'); $('rail').classList.remove('on', 'endmode');
+  v.src = 'opening.mp4'; v.load();
+});
+v.addEventListener('volumechange', syncMute);
+}
+</script>
+<script src="config.js"></script>
+<script src="track.js"></script>
+</body>
+</html>
